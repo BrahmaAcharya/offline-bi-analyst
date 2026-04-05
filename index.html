@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline BI Analyst — 100% Local AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>
+                <span class="logo-icon">📈</span>
+                Offline BI Analyst
+            </h1>
+            <p class="subtitle">Enterprise Dashboard Intelligence — Powered by Gemma 4</p>
+        </div>
+        <div class="header-right">
+            <div class="offline-badge">
+                <span class="pulse-dot"></span>
+                <span class="badge-text">OFFLINE &middot; 100% Local AI</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="upload-panel glass-card">
+            <h2>
+                <span class="section-icon">🖼️</span>
+                Dashboard Image
+            </h2>
+
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="drop-text">Drag & drop a dashboard or chart image</p>
+                    <p class="drop-subtext">or click to browse &middot; PNG, JPG, WEBP</p>
+                </div>
+                <input type="file" id="file-input" accept="image/*" hidden>
+            </div>
+
+            <div id="preview-container" class="preview-container hidden">
+                <img id="image-preview" alt="Uploaded dashboard preview">
+                <button id="clear-btn" class="clear-btn" title="Remove image">&times;</button>
+            </div>
+
+            <button id="analyze-btn" class="analyze-btn" disabled>
+                <span class="btn-icon">⚡</span>
+                Analyze with Gemma 4
+            </button>
+
+            <div id="response-time" class="response-time hidden">
+                <span class="timer-icon">⏱️</span>
+                Response: <strong id="time-value">—</strong> ms
+            </div>
+        </section>
+
+        <section class="output-panels">
+            <!-- Loading overlay -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p class="loading-text">Gemma is thinking<span class="loading-dots"></span></p>
+            </div>
+
+            <!-- Error banner -->
+            <div id="error-banner" class="error-banner hidden">
+                <span class="error-icon">⚠️</span>
+                <span id="error-message"></span>
+                <button id="error-close" class="error-close">&times;</button>
+            </div>
+
+            <div class="panel glass-card" id="panel-narrative">
+                <h2>
+                    <span class="section-icon">📊</span>
+                    Insight Narrative
+                </h2>
+                <div class="panel-body" id="narrative-content">
+                    <p class="placeholder-text">Upload a dashboard image to generate a plain-English insight summary.</p>
+                </div>
+            </div>
+
+            <div class="panel glass-card" id="panel-trends">
+                <h2>
+                    <span class="section-icon">🔍</span>
+                    Key Trends &amp; Anomalies
+                </h2>
+                <div class="panel-body" id="trends-content">
+                    <p class="placeholder-text">Trends and anomalies will appear here as bullet points.</p>
+                </div>
+            </div>
+
+            <div class="panel glass-card" id="panel-sql">
+                <h2>
+                    <span class="section-icon">🗄️</span>
+                    Suggested Follow-up SQL
+                </h2>
+                <div class="panel-body" id="sql-content">
+                    <p class="placeholder-text">SQL queries an analyst would run next will be shown here.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Offline BI Analyst &middot; All processing runs locally via LM Studio &middot; No data leaves your machine</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
